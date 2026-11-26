@@ -1,23 +1,26 @@
 // app/api/record/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { biographySelect, toBiographyUser } from "@/lib/userSelect";
 import { userSchema } from "@/types/user.types";
 import { ZodError } from "zod";
 
+function forCreate<T extends { id: number; userId: number }>(row: T) {
+  const data = { ...row } as Record<string, unknown>;
+  delete data.id;
+  delete data.userId;
+  delete data.createdAt;
+  delete data.updatedAt;
+  return data as Omit<T, "id" | "userId" | "createdAt" | "updatedAt">;
+}
+
 export const GET = async () => {  
   try {
-    const users = await prisma.user.findMany({include:{
-      academicCertificates:true,
-      courses:true,
-      emergencyContact:true,
-      medias:true,
-      travelHistories:true,
-      workExperiences:true
-    }});
+    const users = await prisma.user.findMany({ select: biographySelect });
     return NextResponse.json({
       success: true,
       message: "Users fetched successfully",
-      data: users,
+      data: users.map(toBiographyUser),
       timestamp: new Date().toISOString(),
     }, { status: 200 });
   } catch (error) {
@@ -34,11 +37,17 @@ export const POST = async (request: Request) => {
   try {
     const rawData = await request.json();
     const {
-      emergencyContact,
-      workExperiences,
+      id: _id,
+      createdAt: _createdAt,
+      recommendations,
+      works,
       academicCertificates,
+      workExperiences,
       courses,
       travelHistories,
+      governmentJobs,
+      militaryServices,
+      detentions,
       medias,
       ...userData
     } = userSchema.parse(rawData);
@@ -46,17 +55,22 @@ export const POST = async (request: Request) => {
     const user = await prisma.user.create({
       data: {
         ...userData,
-        ...(emergencyContact && { emergencyContact: { create: emergencyContact } }),
-        ...(workExperiences?.length && { workExperiences: { create: workExperiences } }),
-        ...(academicCertificates?.length && { academicCertificates: { create: academicCertificates } }),
-        ...(courses?.length && { courses: { create: courses } }),
-        ...(travelHistories?.length && { travelHistories: { create: travelHistories } }),
-        ...(medias?.length && { medias: { create: medias } }),
+        ...(recommendations && { recommendations: { create: forCreate(recommendations) } }),
+        ...(works?.length && { works: { create: works.map(forCreate) } }),
+        ...(academicCertificates && { academicCertificates: { create: forCreate(academicCertificates) } }),
+        ...(workExperiences?.length && { workExperiences: { create: workExperiences.map(forCreate) } }),
+        ...(courses?.length && { courses: { create: courses.map(forCreate) } }),
+        ...(travelHistories?.length && { travelHistories: { create: travelHistories.map(forCreate) } }),
+        ...(governmentJobs && { governmentJobs: { create: forCreate(governmentJobs) } }),
+        ...(militaryServices && { militaryServices: { create: forCreate(militaryServices) } }),
+        ...(detentions && { detention: { create: forCreate(detentions) } }),
+        ...(medias?.length && { medias: { create: medias.map(forCreate) } }),
       },
+      select: biographySelect,
     });
 
     return NextResponse.json(
-      { success: true, message: "User created successfully", data: user, timestamp: new Date().toISOString() },
+      { success: true, message: "User created successfully", data: toBiographyUser(user), timestamp: new Date().toISOString() },
       { status: 201 }
     );
   } catch (error) {

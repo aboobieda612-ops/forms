@@ -10,10 +10,15 @@ function createClient() {
     adapter,
   });
 }
-export const prisma =
-  globalForPrisma.prisma ??
-  createClient();
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+// In development, always build a client from the current generated module.
+// Reusing the global instance keeps the schema from before `prisma generate`,
+// so new fields such as formNumber are rejected as unknown.
+export const prisma =
+  process.env.NODE_ENV === "production"
+    ? (globalForPrisma.prisma ?? createClient())
+    : createClient();
+
+if (process.env.NODE_ENV === "production") {
+  globalForPrisma.prisma ??= prisma;
 }

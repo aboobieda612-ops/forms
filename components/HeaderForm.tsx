@@ -4,7 +4,7 @@ export default function HeaderForm({ titleForm, subtitle, idSlef = "", idCotract
     return (
         <div className="header-request flex flex-col gap-1 items-center text-center font-bold text-lg mb-2">
             <div className="title-form flex justify-between items-center gap-2 w-full">
-                <div className='flex items-center justify-start gap-6 flex-1 text-xs text-start font-normal'>
+                <div className='flex items-center justify-start gap-6 flex-1 text-[10px] text-start font-normal'>
 
                     {
                         idSlef &&
@@ -15,7 +15,7 @@ export default function HeaderForm({ titleForm, subtitle, idSlef = "", idCotract
                     {
                         idCotract &&
                         <span>
-                            الرقم الاستمارة: {idCotract}
+                            رقم الاستمارة: {idCotract}
                         </span>
                     }
                 </div>

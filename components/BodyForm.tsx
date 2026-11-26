@@ -1,9 +1,9 @@
 import React from 'react'
 import Terms from './Terms';
-import { User } from '../types/user.types';
+import { UserContract } from '../types/user.types';
 import { getDateDiff, getDateParts } from '../lib/dateFormat';
 
-export default function BodyForm({ formData }: { formData?: User }) {
+export default function BodyForm({ formData }: { formData?: UserContract }) {
     const listTerms = [
         "- أن يكون الفريق الثاني غير مرتبط مع أي جهة أو عمل آخر بتاريخ تنظيم هذا العقد.",
         "- لا يحق للفريق الثاني أن يطالب بأي مساعدات مالية أو عينية أو تعويضات أو مصاريف أو أجور غير المتفق عليه.",
@@ -14,10 +14,9 @@ export default function BodyForm({ formData }: { formData?: User }) {
     const importantTerms = [
         "تنويه: يحب ارفاق، صورة عن الهوية الشخصية / بيان عائلي/ صورة عن الشهادة العلمية"
     ]
-    const startDate = formData?.extraFields?.['تاريخ البدء'];
-    const endDate = formData?.extraFields?.['تاريخ الانتهاء'];
-    const dateDiff = getDateDiff(startDate, endDate)
-    console.log(dateDiff?.remainingDays);
+    const startDate = formData?.extraFields?.find(field => field.fieldName === 'تاريخ البدء')?.fieldValue;
+    const endDate = formData?.extraFields?.find(field => field.fieldName === 'تاريخ الانتهاء')?.fieldValue;
+    const dateDiff = getDateDiff(startDate, endDate)    
 
     return (
         <div className='flex flex-col gap-4'>
@@ -68,8 +67,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                     </tbody>
                 </table>
                 <div className='text-nowrap flex items-center justify-center text-gray-400 w-32 h-20 shrink-0'>
-                    {/* <img src="https://placehold.co/354x472" alt="User Image" className='w-full h-full object-contain' /> */}
-                    ضع الصورة هنا
+                    <img src="https://placehold.co/354x472" alt="User Image" className='w-full h-full object-contain' />
                 </div>
             </div>
 
@@ -98,7 +96,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 السوية التنظيمية الرابعة
                             </td>
                             <td className='border border-black'>
-
+                                {formData?.orgLevel4}
                             </td>
                         </tr>
                         <tr>
@@ -106,7 +104,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 السوية التنظيمية الخامسة
                             </td>
                             <td className='border border-black'>
-
+                                {formData?.orgLevel5}
                             </td>
                         </tr>
                         <tr>
@@ -130,7 +128,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 عدد الزوجات
                             </td>
                             <td className='border border-black'>
-                                {formData?.wivesCount}
+                                {formData?.wifesNumber}
                             </td>
                         </tr>
                         <tr>
@@ -138,7 +136,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 عدد الأبناء
                             </td>
                             <td className='border border-black'>
-                                {formData?.childrenCount}
+                                {formData?.childrenNumber}
                             </td>
                         </tr>
                         <tr>
@@ -154,7 +152,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 رقم التواصل
                             </td>
                             <td className='border border-black'>
-
+                                {formData?.contactNumber}
                             </td>
                         </tr>
                     </tbody>
@@ -182,7 +180,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 المرحلة الدراسية
                             </td>
                             <td className='border border-black'>
-
+                                {formData?.academicYear}
                             </td>
                         </tr>
                         <tr>
@@ -190,7 +188,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 الاختصاص
                             </td>
                             <td className='border border-black'>
-
+                                {formData?.academicSpecialization}
                             </td>
                         </tr>
                         <tr>
@@ -198,7 +196,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 السنة التي أتمها
                             </td>
                             <td className='border border-black'>
-
+                                {formData?.academicGraduationYear}
                             </td>
                         </tr>
                         <tr>
@@ -206,7 +204,7 @@ export default function BodyForm({ formData }: { formData?: User }) {
                                 سنة التخرج
                             </td>
                             <td className='border border-black'>
-
+                                {formData?.academicGraduationYear}
                             </td>
                         </tr>
                         <tr>

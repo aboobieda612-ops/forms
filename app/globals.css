@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
 
+.main-form{
+  box-shadow:
+  0 0 0 1px black,   /* inner border */
+  0 0 0 2px white,   /* middle border */
+  0 0 0 3px black,   /* inner border */
+  0 0 0 4px white,   /* middle border */
+  0 0 0 5px black,  /* outer border */
+  0 0 0 6px white;   /* outer border */
+}
 @media print {
     * {
       -webkit-print-color-adjust: exact;

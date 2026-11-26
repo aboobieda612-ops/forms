@@ -1,13 +1,13 @@
 import api from "../lib/axios";
-import { UserResponse, UsersResponse } from "../types/user.types";
+import { UserContractResponse, UsersContractResponse } from "../types/user.types";
 
 export const userService = {
-    getAll: async (): Promise<UsersResponse> => {
-        const { data } = await api.get<UsersResponse>('/users');
+    getAll: async (): Promise<UsersContractResponse> => {
+        const { data } = await api.get<UsersContractResponse>('/contract-users');
         return data;
     },
-    getUser: async (id: string): Promise<UserResponse> => {
-        const { data } = await api.get<UserResponse>(`/users`);
+    getUser: async (id: string): Promise<UserContractResponse> => {
+        const { data } = await api.get<UserContractResponse>(`/contract-users/${id}`);
         return data;
     },
 }

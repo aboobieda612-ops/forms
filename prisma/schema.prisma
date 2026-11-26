@@ -11,69 +11,6 @@ enum MaritalStatus {
     Single
 }
 
-model AcademicCertificate {
-    id Int @id @default(autoincrement())
-
-    certificateType   String
-    institution       String
-    specialization    String
-    graduationYear    Int
-    graduationAverage Float?
-    hasDocument       Boolean @default(false)
-    documentNumber    String?
-
-    userId Int  @unique @default(autoincrement())
-    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model Course {
-    id Int @id @default(autoincrement())
-
-    courseName          String
-    courseType          String
-    courseLevel         String
-    courseDuration      Int
-    courseDate          DateTime
-    organizingAuthority String
-    hasCertificate      Boolean  @default(false)
-    certificateNumber   String?
-    note                String?
-    userId              Int
-    user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-    createdAt DateTime @default(now())
-}
-
-model WorkExperience {
-    id Int @id @default(autoincrement())
-
-    jobTitle         String
-    organization     String
-    directSupervisor String
-    startDate        DateTime
-    endDate          DateTime?
-    notes            String?
-
-    userId Int
-    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-    createdAt DateTime @default(now())
-}
-
-model TravelHistory {
-    id Int @id @default(autoincrement())
-
-    destination    String
-    travelPurpose  String
-    travelYear     Int
-    travelDuration Int
-
-    userId Int
-    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-    createdAt DateTime @default(now())
-}
-
 enum MilitaryServiceType {
     Volunteer
     Mandatory
@@ -90,16 +27,135 @@ enum ContactMethod {
     WhatsApp
 }
 
-model EmergencyContact {
-    id           Int    @id @default(autoincrement())
-    fullName     String
-    relationship String
-    phoneNumber  String
+enum WorkType {
+    PREVIOUS
+    CURRENT
+}
 
-    userId Int  @unique
-    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+model Work {
+    id               Int       @id @default(autoincrement())
+    workType         WorkType
+    workName         String
+    workOrganization String?
+    workStartDate    DateTime?
+    workEndDate      DateTime?
+    userId           Int
+    user             User      @relation(fields: [userId], references: [id])
 
     createdAt DateTime @default(now())
+}
+
+model AcademicCertificate {
+    id Int @id @default(autoincrement())
+
+    academicLevel       String
+    isDocumentExist     Boolean @default(false)
+    isUniversityStudent Boolean @default(false)
+    universityCollege   String?
+    academicYear        String?
+    certificateType     String
+    institution         String
+    specialization      String
+    graduationYear      Int
+    graduationAverage   Float?
+    hasDocument         Boolean @default(false)
+    documentNumber      String?
+
+    userId Int   @unique
+    user   User? @relation(fields: [userId], references: [id])
+}
+
+model Course {
+    id Int @id @default(autoincrement())
+
+    courseType          String
+    courseLevel         String
+    courseDuration      Int
+    courseDate          DateTime
+    organizingAuthority String
+    hasCertificate      Boolean  @default(false)
+    note                String?
+    userId              Int?     @unique
+    user                User?    @relation(fields: [userId], references: [id])
+    createdAt           DateTime @default(now())
+}
+
+model WorkExperience {
+    id Int @id @default(autoincrement())
+
+    jobTitle         String
+    organization     String
+    directSupervisor String
+    startDate        DateTime
+    endDate          DateTime?
+    notes            String?
+
+    userId Int
+    user   User @relation(fields: [userId], references: [id])
+
+    createdAt DateTime @default(now())
+}
+
+model TravelHistory {
+    id Int @id @default(autoincrement())
+
+    destination    String
+    travelPurpose  String
+    travelYear     Int
+    travelDuration Int
+
+    userId Int
+    user   User @relation(fields: [userId], references: [id])
+
+    createdAt DateTime @default(now())
+}
+
+model Recommendation {
+    id                       Int      @id @default(autoincrement())
+    recommendedBy            String
+    roleRecommendedPerson    String
+    recommendedContactNumber String
+    user                     User?
+    userId                   Int?     @unique
+    createdAt                DateTime @default(now())
+}
+
+model MilitaryService {
+    id Int @id @default(autoincrement())
+
+    serviceType           MilitaryServiceType
+    serviceDuration       String
+    serviceLocation       String
+    serviceSpecialization String?
+    serviceRank           String?
+    serviceTransfers      String?
+    serviceEndType        MilitaryEndType
+    serviceEndDetails     String?
+    serviceEndDate        DateTime
+    createdAt             DateTime            @default(now())
+    user                  User?
+    userId                Int?                @unique
+}
+
+model Detention {
+    id                Int      @id @default(autoincrement())
+    detentionReason   String
+    detentionDuration String
+    detentionLocation String
+    createdAt         DateTime @default(now())
+    user              User?
+    userId            Int?     @unique
+}
+
+model GovernmentJob {
+    id                     Int       @id @default(autoincrement())
+    governmentJobStartDate DateTime
+    governmentJobEndDate   DateTime?
+    governmentJobNature    String?
+    governmentJobEndReason String?
+    userId                 Int?      @unique
+    user                   User?
+    createdAt              DateTime  @default(now())
 }
 
 model Media {
@@ -107,68 +163,115 @@ model Media {
     url       String
     mediaType String
     userId    Int
-    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    user      User     @relation(fields: [userId], references: [id])
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }
+model Job {
+    id    Int    @id @default(autoincrement())
+    title String
+    users User[]
+
+    @@unique([id, title])
+}
+
+model ExtraFields {
+    id         Int    @id @default(autoincrement())
+    fieldName  String
+    fieldValue String
+
+    user   User? @relation(fields: [userId], references: [id])
+    userId Int?
+}
+
+model Document {
+    id           Int      @id @default(autoincrement())
+    docType      String
+    originalName String
+    mimeType     String
+    fileSize     Int
+    uploadedAt   DateTime @default(now())
+    user         User?    @relation(fields: [userId], references: [id])
+    userId       Int?
+}
 
 model User {
-    id                         Int           @id @default(autoincrement())
-    fullName                   String
-    familyName                 String
-    motherName                 String
-    nationalId                 String        @unique
-    birthDate                  DateTime
-    placeOfBirthday            String
-    maritalStatus              MaritalStatus @default(Single)
-    wifeNumber                 Int           @default(0)
-    maleChildren               Int           @default(0)
-    femaleChildren             Int           @default(0)
-    hasChronicCondition        Boolean       @default(false)
-    chronicConditionDetails    String?
-    previousWork               String?
-    dateInterruption           DateTime?
-    currentWork                String?
-    orgLevel1                  String?
-    recommendedBy              String
-    roleRecommendedPerson      String
-    recommendedContactNumber   String
-    educationalLevel           String
-    isDocumentEducationalExist Boolean       @default(false)
-    isUniversityStudent        Boolean       @default(false)
-    universityCollege          String?
-    academicYear               String?
+    id                      Int           @id @default(autoincrement())
+    fullName                String
+    familyName              String
+    motherName              String
+    nationalId              String        @unique
+    birthDate               DateTime
+    placeOfBirthday         String
+    maritalStatus           MaritalStatus @default(Single)
+    wifeNumber              Int           @default(0)
+    maleChildren            Int           @default(0)
+    femaleChildren          Int           @default(0)
+    hasChronicCondition     Boolean       @default(false)
+    chronicConditionDetails String?
 
-    workExperiences        WorkExperience[]
-    academicCertificates   AcademicCertificate?
-    courses                Course[]
-    travelHistories        TravelHistory[]
-    hasGovernmentJob       Boolean              @default(false)
-    governmentWorkDuration String?
-    governmentWorkNature   String?
-    governmentJobEndDate   DateTime?
-    governmentJobEndReason String?
+    recommendations  Recommendation? @relation(fields: [recommendationId], references: [id])
+    recommendationId Int?            @unique
 
-    hasMilitaryService                 Boolean              @default(false)
-    militaryServiceType                MilitaryServiceType?
-    militaryServiceDuration            String?
-    militaryServiceLocation            String?
-    militarySpecialization             String?
-    militaryRank                       String?
-    militaryTransfers                  String?
-    militaryEndType                    MilitaryEndType?
-    militaryEndDetails                 String?
-    militaryEndDate                    DateTime?
-    hasBeenDetained                    Boolean              @default(false)
-    detentionReason                    String?
-    detentionDuration                  String?
-    detentionLocation                  String?
+    works                Work[]
+    academicCertificates AcademicCertificate[]
+    workExperiences      WorkExperience[]
+    courses              Course[]
+    travelHistories      TravelHistory[]
+
+    governmentJobs  GovernmentJob? @relation(fields: [governmentJobId], references: [id])
+    governmentJobId Int?           @unique
+
+    militaryServices  MilitaryService? @relation(fields: [militaryServiceId], references: [id])
+    militaryServiceId Int?             @unique
+
+    detention   Detention? @relation(fields: [detentionId], references: [id])
+    detentionId Int?       @unique
+
+    nameEmergencyContact         String
+    relationshipEmergencyContact String
+    phoneNumberEmergencyContact  String
+
     contactMethod                      ContactMethod?
-    emergencyContact                   EmergencyContact?
     biograpghyFromBeginRevolutionToEnd String?
     reasonOfException                  String?
-    createdAt                          DateTime             @default(now())
+    createdAt                          DateTime       @default(now())
     medias                             Media[]
+
+    formNumber                   String?  @unique
+    selfId                       String?  @unique
+    incomingRegistryNumber       String?  @unique
+    ministry                     String?
+    orgLevel1                    String?
+    orgLevel2                    String?
+    orgLevel3                    String?
+    orgLevel4                    String?
+    orgLevel5                    String?
+    job                          Job?     @relation(fields: [jobTitleId, jobTitle], references: [id, title], onUpdate: Cascade)
+    jobTitle                     String?
+    jobTitleId                   Int?
+    workplace                    String?
+    wifesNumber                  Int      @default(0)
+    childrenNumber               Int      @default(0)
+    contactNumber                String?
+    academicDegree               String?
+    academicYear                 String?
+    academicSpecialization       String?
+    academicGraduationYear       Int?
+    salaryUsd                    Float?
+    workSchedule                 String?
+    originGovernorate            String?
+    originCountry                String?
+    residenceGovernorate         String?
+    currentResidence             String?
+    recruitmentBranchGovernorate String?
+    extraFields                  ExtraFields[]
+    documents                    Document[]
+    additionDate                 DateTime?
+    confirmed                    Boolean  @default(false)
+    confirmedAt                  DateTime?
+    confirmedBy                  String?
+    needsRequested               Boolean  @default(false)
 
     @@index([fullName])
     @@index([familyName])

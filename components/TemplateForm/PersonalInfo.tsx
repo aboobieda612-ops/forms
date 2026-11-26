@@ -6,6 +6,9 @@ import { getDateParts } from '@/lib/dateFormat';
 export default function PersonalInfo({ userInfo }: { userInfo: User | null }) {
     const profileImage = userInfo?.medias?.find((media) => media.mediaType === 'profile');
     const birthDate = getDateParts(userInfo?.birthDate);
+    const previousWork = userInfo?.works?.find((work) => work.workType === 'PREVIOUS');
+    const currentWork = userInfo?.works?.find((work) => work.workType === 'CURRENT');
+    const previousWorkEnd = getDateParts(previousWork?.workEndDate ?? undefined);
 
 
     return (
@@ -122,13 +125,13 @@ export default function PersonalInfo({ userInfo }: { userInfo: User | null }) {
                 <div className='flex justify-between items-center w-1/2 gap-1'>
                     <span className='font-semibold'>العمل السابق: </span>
                     <span className='border-b-2 border-dotted flex-1 -mt-1'>
-                        {userInfo?.previousWork ?? ""}&nbsp;
+                        {previousWork?.workName ?? ""}&nbsp;
                     </span>
                 </div>
                 <div className='flex justify-between items-center w-1/2  flex-1 gap-1'>
                     <span className='font-semibold'>تاريخ الانقطاع:</span>
                     <span className='border-b-2 border-dotted flex-1 -mt-1'>
-                        {userInfo?.dateInterruption ? `${getDateParts(userInfo?.dateInterruption)?.year}/${getDateParts(userInfo?.dateInterruption)?.month}/${getDateParts(userInfo?.dateInterruption)?.day}` : ""}&nbsp;
+                        {previousWorkEnd ? `${previousWorkEnd.year}/${previousWorkEnd.month}/${previousWorkEnd.day}` : ""}&nbsp;
                     </span>
                 </div>
 
@@ -139,13 +142,13 @@ export default function PersonalInfo({ userInfo }: { userInfo: User | null }) {
                 <div className='flex justify-between items-center w-1/2 gap-1'>
                     <span className='font-semibold'>العمل الحالي: </span>
                     <span className='border-b-2 border-dotted flex-1 -mt-1'>
-                        {userInfo?.currentWork ?? ""}&nbsp;
+                        {currentWork?.workName ?? ""}&nbsp;
                     </span>
                 </div>
                 <div className='flex justify-between items-center w-1/2  flex-1 gap-1'>
                     <span className='font-semibold'>الفرقة/الجهة:</span>
                     <span className='border-b-2 border-dotted flex-1 -mt-1'>
-                        {userInfo?.orgLevel1 ?? ""}&nbsp;
+                        {currentWork?.workOrganization ?? ""}&nbsp;
                     </span>
                 </div>
 
@@ -154,19 +157,19 @@ export default function PersonalInfo({ userInfo }: { userInfo: User | null }) {
                 <div className='flex justify-between items-center gap-1 flex-1'>
                     <span className='font-semibold'>الشخص المزكي: </span>
                     <span className='border-b-2 border-dotted flex-1 -mt-1'>
-                        {userInfo?.recommendedBy ?? ""}&nbsp;
+                        {userInfo?.recommendations?.recommendedBy ?? ""}&nbsp;
                     </span>
                 </div>
                 <div className='flex justify-between items-center flex-1 gap-1'>
                     <span className='font-semibold'>صفته:</span>
                     <span className='border-b-2 border-dotted flex-1 -mt-1'>
-                        {userInfo?.roleRecommendedPerson ?? ""}&nbsp;
+                        {userInfo?.recommendations?.roleRecommendedPerson ?? ""}&nbsp;
                     </span>
                 </div>
                 <div className='flex justify-between items-center flex-1 gap-1'>
                     <span className='font-semibold'>رقم التواصل:</span>
                     <span className='border-b-2 border-dotted flex-1 -mt-1'>
-                        {userInfo?.recommendedContactNumber ?? ""}&nbsp;
+                        {userInfo?.recommendations?.recommendedContactNumber ?? ""}&nbsp;
                     </span>
                 </div>
 

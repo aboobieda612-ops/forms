@@ -1,6 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { biographySelect, toBiographyUser } from "@/lib/userSelect";
 
 export const GET = async (
   request: NextRequest,
@@ -8,7 +9,6 @@ export const GET = async (
 ) => {
   try {
     const { id } = await params;
-    console.log(id);
     if (!id) {
       return NextResponse.json({
         success: false,
@@ -33,19 +33,12 @@ export const GET = async (
 
     const user = await prisma.user.findUnique({
       where: { id: parseInt(id) },
-      include:{
-        academicCertificates:true,
-        courses:true,
-        emergencyContact:true,
-        medias:true,
-        travelHistories:true,
-        workExperiences:true
-      }
+      select: biographySelect,
     });
     return NextResponse.json({
       success: true,
       message: "User fetched successfully",
-      data: user,
+      data: user ? toBiographyUser(user) : null,
       timestamp: new Date().toISOString(),
     }, { status: 200 });
   } catch (error) {

@@ -4,18 +4,18 @@ import HeaderPage from './HeaderPage';
 import HeaderForm from './HeaderForm';
 import BodyForm from './BodyForm';
 import FooterForm from './FooterForm';
-import { UserResponse, UsersResponse } from '../types/user.types';
+import { UserContractResponse } from '../types/user.types';
 import { userService } from '../features/user.services';
 
 export default function ContractForm() {
-    const [user, setUser] = useState<UserResponse['data']>();
+    const [userContract, setUserContract] = useState<UserContractResponse['data']>();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         userService
             .getUser('1')
-            .then((res) => setUser(res.data))
+            .then((res) => setUserContract(res.data))
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
     }, []);
@@ -26,10 +26,10 @@ export default function ContractForm() {
 
     return (
         <form action="" className="w-full max-w-2xl px-6 pt-4 main-form">
-            <HeaderPage headerImage='/logo.png' direction={user?.orgLevel1} />
-            <HeaderForm titleForm='تعاقد عمل' idSlef={user?.selfId} idCotract={user?.formNumber} />
-            <BodyForm formData={user} />
-            <FooterForm additionDate={user?.additionDate} />
+            <HeaderPage headerImage='/logo.png' direction={userContract?.orgLevel1} />
+            <HeaderForm titleForm='تعاقد عمل' idSlef={userContract?.selfId} idCotract={userContract?.formNumber} />
+            <BodyForm formData={userContract} />
+            <FooterForm additionDate={userContract?.additionDate} withBorder />
         </form>
     )
 }
