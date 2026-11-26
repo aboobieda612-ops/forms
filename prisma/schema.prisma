@@ -1,0 +1,175 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum MaritalStatus {
+    Married
+    Single
+}
+
+model AcademicCertificate {
+    id Int @id @default(autoincrement())
+
+    certificateType   String
+    institution       String
+    specialization    String
+    graduationYear    Int
+    graduationAverage Float?
+    hasDocument       Boolean @default(false)
+    documentNumber    String?
+
+    userId Int  @unique @default(autoincrement())
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+    id Int @id @default(autoincrement())
+
+    courseName          String
+    courseType          String
+    courseLevel         String
+    courseDuration      Int
+    courseDate          DateTime
+    organizingAuthority String
+    hasCertificate      Boolean  @default(false)
+    certificateNumber   String?
+    note                String?
+    userId              Int
+    user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+}
+
+model WorkExperience {
+    id Int @id @default(autoincrement())
+
+    jobTitle         String
+    organization     String
+    directSupervisor String
+    startDate        DateTime
+    endDate          DateTime?
+    notes            String?
+
+    userId Int
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+}
+
+model TravelHistory {
+    id Int @id @default(autoincrement())
+
+    destination    String
+    travelPurpose  String
+    travelYear     Int
+    travelDuration Int
+
+    userId Int
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+}
+
+enum MilitaryServiceType {
+    Volunteer
+    Mandatory
+}
+
+enum MilitaryEndType {
+    Defection
+    Discharge
+}
+
+enum ContactMethod {
+    Phone
+    Telegram
+    WhatsApp
+}
+
+model EmergencyContact {
+    id           Int    @id @default(autoincrement())
+    fullName     String
+    relationship String
+    phoneNumber  String
+
+    userId Int  @unique
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+}
+
+model Media {
+    id        Int      @id @default(autoincrement())
+    url       String
+    mediaType String
+    userId    Int
+    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model User {
+    id                         Int           @id @default(autoincrement())
+    fullName                   String
+    familyName                 String
+    motherName                 String
+    nationalId                 String        @unique
+    birthDate                  DateTime
+    placeOfBirthday            String
+    maritalStatus              MaritalStatus @default(Single)
+    wifeNumber                 Int           @default(0)
+    maleChildren               Int           @default(0)
+    femaleChildren             Int           @default(0)
+    hasChronicCondition        Boolean       @default(false)
+    chronicConditionDetails    String?
+    previousWork               String?
+    dateInterruption           DateTime?
+    currentWork                String?
+    orgLevel1                  String?
+    recommendedBy              String
+    roleRecommendedPerson      String
+    recommendedContactNumber   String
+    educationalLevel           String
+    isDocumentEducationalExist Boolean       @default(false)
+    isUniversityStudent        Boolean       @default(false)
+    universityCollege          String?
+    academicYear               String?
+
+    workExperiences        WorkExperience[]
+    academicCertificates   AcademicCertificate?
+    courses                Course[]
+    travelHistories        TravelHistory[]
+    hasGovernmentJob       Boolean              @default(false)
+    governmentWorkDuration String?
+    governmentWorkNature   String?
+    governmentJobEndDate   DateTime?
+    governmentJobEndReason String?
+
+    hasMilitaryService                 Boolean              @default(false)
+    militaryServiceType                MilitaryServiceType?
+    militaryServiceDuration            String?
+    militaryServiceLocation            String?
+    militarySpecialization             String?
+    militaryRank                       String?
+    militaryTransfers                  String?
+    militaryEndType                    MilitaryEndType?
+    militaryEndDetails                 String?
+    militaryEndDate                    DateTime?
+    hasBeenDetained                    Boolean              @default(false)
+    detentionReason                    String?
+    detentionDuration                  String?
+    detentionLocation                  String?
+    contactMethod                      ContactMethod?
+    emergencyContact                   EmergencyContact?
+    biograpghyFromBeginRevolutionToEnd String?
+    reasonOfException                  String?
+    createdAt                          DateTime             @default(now())
+    medias                             Media[]
+
+    @@index([fullName])
+    @@index([familyName])
+}
