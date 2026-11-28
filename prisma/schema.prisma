@@ -167,10 +167,18 @@ model Media {
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }
+
 model Job {
-    id    Int    @id @default(autoincrement())
-    title String
-    users User[]
+    id                 Int       @id @default(autoincrement())
+    title              String
+    jobNature          String?
+    code               String
+    specialization     String?
+    dateOfLeaving      DateTime?
+    reasonOfLeaving    String?
+    reasonReactivation String?
+    dateOfReactivation DateTime?
+    users              User[]
 
     @@unique([id, title])
 }
@@ -238,21 +246,22 @@ model User {
     createdAt                          DateTime       @default(now())
     medias                             Media[]
 
-    formNumber                   String?  @unique
-    selfId                       String?  @unique
-    incomingRegistryNumber       String?  @unique
+    formNumber                   String?       @unique
+    selfId                       String?       @unique
+    incomingRegistryNumber       String?       @unique
     ministry                     String?
     orgLevel1                    String?
     orgLevel2                    String?
     orgLevel3                    String?
     orgLevel4                    String?
     orgLevel5                    String?
-    job                          Job?     @relation(fields: [jobTitleId, jobTitle], references: [id, title], onUpdate: Cascade)
+    orgLevel6                    String?
+    job                          Job?          @relation(fields: [jobTitleId, jobTitle], references: [id, title], onUpdate: Cascade)
     jobTitle                     String?
     jobTitleId                   Int?
     workplace                    String?
-    wifesNumber                  Int      @default(0)
-    childrenNumber               Int      @default(0)
+    wifesNumber                  Int           @default(0)
+    childrenNumber               Int           @default(0)
     contactNumber                String?
     academicDegree               String?
     academicYear                 String?
@@ -268,10 +277,10 @@ model User {
     extraFields                  ExtraFields[]
     documents                    Document[]
     additionDate                 DateTime?
-    confirmed                    Boolean  @default(false)
+    confirmed                    Boolean       @default(false)
     confirmedAt                  DateTime?
     confirmedBy                  String?
-    needsRequested               Boolean  @default(false)
+    needsRequested               Boolean       @default(false)
 
     @@index([fullName])
     @@index([familyName])

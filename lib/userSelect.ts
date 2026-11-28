@@ -46,6 +46,7 @@ export const contractSelect = {
   orgLevel3: true,
   orgLevel4: true,
   orgLevel5: true,
+  orgLevel6: true,
   jobTitle: true,
   jobTitleId: true,
   workplace: true,
@@ -74,6 +75,24 @@ export const contractSelect = {
   confirmedBy: true,
   needsRequested: true,
 } satisfies Prisma.UserSelect;
+
+export const reactivationSelect = {
+  id: true,
+  fullName: true,
+  motherName: true,
+  maritalStatus: true,
+  selfId: true,
+  orgLevel1: true,
+  orgLevel2: true,
+  orgLevel3: true,
+  orgLevel4: true,
+  orgLevel5: true,
+  orgLevel6: true,
+  jobTitle: true,
+  academicSpecialization: true,
+  additionDate: true,
+} satisfies Prisma.UserSelect;
+
 
 type BiographyRow = Prisma.UserGetPayload<{ select: typeof biographySelect }>;
 

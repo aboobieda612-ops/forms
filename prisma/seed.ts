@@ -6,43 +6,89 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg(process.env.DATABASE_URL!),
 });
 
-const formNumber = "CNT-2026-0001";
+const jobData = {
+  title: "محاسب",
+  code: "ACC-01",
+  specialization: "محاسبة",
+  jobNature: "دوام كامل",
+  dateOfLeaving: new Date("2025-06-30"),
+  reasonOfLeaving: "انتهاء العقد",
+  reasonReactivation: "الحاجة إلى التخصص",
+  dateOfReactivation: new Date("2026-11-28"),
+};
 
 async function main() {
-  const user = await prisma.user.findFirst({
-    where: { OR: [{ id: 1 }, { nationalId: "12345678901" }, { formNumber }] },
+  const existing = await prisma.user.findUnique({
+    where: { id: 1 },
+    include: { job: true },
   });
-
-  if (!user) {
-    console.log("No user found to attach contract data");
+  if (existing) {
+    await prisma.user.update({
+      where: { id: existing.id },
+      data: {
+        selfId: existing.selfId ?? "SELF-1001",
+        formNumber: existing.formNumber ?? "CNT-2026-0001",
+        incomingRegistryNumber: existing.incomingRegistryNumber ?? "REG-2026-0042",
+        ministry: "وزارة الدفاع",
+        orgLevel1: "السوية التنظيمية الأولى",
+        orgLevel2: "السوية التنظيمية الثانية",
+        orgLevel3: "السوية التنظيمية الثالثة",
+        orgLevel4: "السوية التنظيمية الرابعة",
+        orgLevel5: "السوية التنظيمية الخامسة",
+        orgLevel6: "السوية التنظيمية السادسة",
+        workplace: "دمشق",
+        workSchedule: "دوام كامل",
+        academicSpecialization: "محاسبة",
+        additionDate: new Date("2026-11-28"),
+        needsRequested: true,
+        job: existing.job
+          ? { update: jobData }
+          : { create: jobData },
+      },
+    });
+    console.log(`Updated test user ${existing.id} (${existing.fullName})`);
     return;
   }
 
-  if (user.formNumber === formNumber) {
-    console.log(`User ${user.id} already has contract ${formNumber}`);
-    return;
-  }
+  await prisma.$executeRawUnsafe(
+    `SELECT setval(pg_get_serial_sequence('"User"', 'id'), 1, false)`,
+  );
 
-  await prisma.user.update({
-    where: { id: user.id },
+  const user = await prisma.user.create({
     data: {
-      formNumber,
+      fullName: "أحمد محمد علي",
+      familyName: "الحسن",
+      motherName: "فاطمة إبراهيم",
+      nationalId: "12345678901",
+      birthDate: new Date("1990-05-15"),
+      placeOfBirthday: "دمشق",
+      maritalStatus: "Married",
+      wifeNumber: 1,
+      maleChildren: 2,
+      femaleChildren: 1,
+      hasChronicCondition: false,
+      nameEmergencyContact: "خالد محمد علي",
+      relationshipEmergencyContact: "أخ",
+      phoneNumberEmergencyContact: "0999123456",
+      contactMethod: "WhatsApp",
       selfId: "SELF-1001",
+      formNumber: "CNT-2026-0001",
       incomingRegistryNumber: "REG-2026-0042",
-      ministry: "وزارة المالية",
-      orgLevel1: "مديرية الموازنة",
-      orgLevel2: "دائرة الرواتب",
-      orgLevel3: "شعبة العقود",
-      orgLevel4: "مكتب المتابعة",
-      orgLevel5: "قسم الأرشفة",
-      workplace: "دمشق - المزة",
+      ministry: "وزارة الدفاع",
+      orgLevel1: "السوية التنظيمية الأولى",
+      orgLevel2: "السوية التنظيمية الثانية",
+      orgLevel3: "السوية التنظيمية الثالثة",
+      orgLevel4: "السوية التنظيمية الرابعة",
+      orgLevel5: "السوية التنظيمية الخامسة",
+      orgLevel6: "السوية التنظيمية السادسة",
+      workplace: "دمشق",
       wifesNumber: 1,
       childrenNumber: 3,
       contactNumber: "0999123456",
-      academicYear: "2020",
+      academicDegree: "بكالوريوس",
+      academicYear: "2011",
       academicSpecialization: "محاسبة",
-      academicGraduationYear: 2020,
-      academicDegree: "بكالوريوس محاسبة",
+      academicGraduationYear: 2011,
       salaryUsd: 450,
       workSchedule: "دوام كامل",
       originGovernorate: "دمشق",
@@ -50,40 +96,34 @@ async function main() {
       residenceGovernorate: "ريف دمشق",
       currentResidence: "جرمانا",
       recruitmentBranchGovernorate: "دمشق",
-      additionDate: new Date("2026-11-26"),
-      confirmed: true,
-      confirmedAt: new Date("2026-11-26"),
-      confirmedBy: "سامر الخطيب",
+      additionDate: new Date("2026-11-28"),
+      confirmed: false,
       needsRequested: true,
       job: {
-        create: { title: "محاسب" },
+        create: {
+          title: "محاسب",
+          code: "ACC-01",
+          specialization: "محاسبة",
+          jobNature: "دوام كامل",
+          dateOfLeaving: new Date("2025-06-30"),
+          reasonOfLeaving: "انتهاء العقد",
+          reasonReactivation: "الحاجة إلى التخصص",
+          dateOfReactivation: new Date("2026-11-28"),
+        },
       },
-      extraFields: {
-        create: [
-          { fieldName: "تاريخ البدء", fieldValue: "2025-08-01" },
-          { fieldName: "تاريخ الانتهاء", fieldValue: "2027-04-15" },
-        ],
-      },
-      documents: {
-        create: [
-          {
-            docType: "هوية",
-            originalName: "national-id.pdf",
-            mimeType: "application/pdf",
-            fileSize: 245760,
-          },
-          {
-            docType: "شهادة",
-            originalName: "degree.pdf",
-            mimeType: "application/pdf",
-            fileSize: 512000,
-          },
-        ],
+      works: {
+        create: {
+          workType: "PREVIOUS",
+          workName: "محاسب",
+          workOrganization: "وزارة الدفاع",
+          workStartDate: new Date("2020-01-01"),
+          workEndDate: new Date("2025-06-30"),
+        },
       },
     },
   });
 
-  console.log(`Added contract data to user ${user.id}`);
+  console.log(`Created test user ${user.id} (${user.fullName})`);
 }
 
 main()

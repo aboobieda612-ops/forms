@@ -10,6 +10,25 @@
   0 0 0 5px black,  /* outer border */
   0 0 0 6px white;   /* outer border */
 }
+@page {
+  size: A4;
+  margin: 15mm; /* مساحة بين الإطار والمحتوى */
+}
+
+.template-from-border{
+  position: relative;
+}
+.template-from-border::before{
+  pointer-events: none;
+
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #000080;
+}
 @media print {
     * {
       -webkit-print-color-adjust: exact;

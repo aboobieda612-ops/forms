@@ -144,7 +144,7 @@ export default function BodyForm({ formData }: { formData?: UserContract }) {
                                 التولد
                             </td>
                             <td className='border border-black'>
-                                {formData?.birthDate}
+                                {formData?.birthDate ? getDateParts(formData?.birthDate)?.year + '/' + getDateParts(formData?.birthDate)?.month + '/' + getDateParts(formData?.birthDate)?.day : ''}
                             </td>
                         </tr>
                         <tr>

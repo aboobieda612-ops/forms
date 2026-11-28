@@ -25,11 +25,11 @@ export default function ContractForm() {
 
 
     return (
-        <form action="" className="w-full max-w-2xl px-6 pt-4 main-form">
+        <div className="w-full max-w-2xl px-6 pt-4 main-form">
             <HeaderPage headerImage='/logo.png' direction={userContract?.orgLevel1} />
             <HeaderForm titleForm='تعاقد عمل' idSlef={userContract?.selfId} idCotract={userContract?.formNumber} />
             <BodyForm formData={userContract} />
             <FooterForm additionDate={userContract?.additionDate} withBorder />
-        </form>
+        </div>
     )
 }

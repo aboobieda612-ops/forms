@@ -22,11 +22,11 @@ export default function TemplateForm() {
     if (isError) return <div>Error: {error.message}</div>;
     
     return (
-        <div className='flex flex-col justify-center p-4 gap-4 max-w-2xl w-full mx-auto print:min-h-screen print:justify-start'>
+        <div className='flex flex-col justify-center p-4 gap-4 max-w-2xl w-full mx-auto print:min-h-screen print:justify-start template-from-border'>
             <HeaderTemplate title='سيرة ذاتية' />
             <PersonalInfo userInfo={userInfo ?? null} />
             <EducationalInfo userInfo={userInfo ?? null} />
-            <CoursesInfo courses={userInfo?.courses ?? []} />
+            <CoursesInfo courses={userInfo?.courses ?? []} userCourseNote={userInfo.courseNote  ?? null} />
             <WorkExperiencesInfo workExperiences={userInfo?.workExperiences ?? []} />
             <SecretInfo userInfo={userInfo ?? null} />
             <SigntureBox />

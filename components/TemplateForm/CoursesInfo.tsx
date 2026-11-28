@@ -4,7 +4,7 @@ import HeaderSection from './HeaderSection';
 import { getDateFormatted } from '@/lib/dateFormat';
 import TableInfo from './TableInfo';
 
-export default function CoursesInfo({ courses }: { courses: Course[] }) {
+export default function CoursesInfo({ courses, userCourseNote }: { courses: Course[], userCourseNote: string | null }) {
     return (
         <div className='text-xs'>
             <HeaderSection title='الدورات والمهارات' />
@@ -24,6 +24,9 @@ export default function CoursesInfo({ courses }: { courses: Course[] }) {
             <div className='flex gap-2 my-4'>
                 <div className='flex flex-col gap-1 text-red-500 font-semibold'>ملاحظة:</div>
                 <p>
+                    {
+                        userCourseNote
+                    }
                 </p>
             </div>
         </div>

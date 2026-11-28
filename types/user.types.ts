@@ -11,6 +11,19 @@ const dateTimeSchema = z.iso.datetime();
 const nullableString = z.string().nullable();
 const nullableDateTime = dateTimeSchema.nullable();
 
+export const JobSchema = z.object({
+    id: z.number().int(),
+    title: z.string(),
+    jobNature: nullableString,
+    code: nullableString,
+    specialization: nullableString,
+    dateOfLeaving: nullableDateTime,
+    reasonOfLeaving: nullableString,
+    reasonReactivation: nullableString,
+    dateOfReactivation: nullableDateTime,
+    userId: z.number().int(),
+    createdAt: dateTimeSchema,
+});
 export const workSchema = z.object({
     id: z.number().int(),
     workType: workTypeSchema,
@@ -18,6 +31,9 @@ export const workSchema = z.object({
     workOrganization: nullableString,
     workStartDate: nullableDateTime,
     workEndDate: nullableDateTime,
+    workCode: nullableString,
+    reasonOfLeaving: nullableString,
+    reasonReactivation: nullableString,
     userId: z.number().int(),
     createdAt: dateTimeSchema,
 });
@@ -145,7 +161,8 @@ export const userSchema = z.object({
     phoneNumberEmergencyContact: z.string(),
     contactMethod: contactMethodSchema.nullable(),
     biograpghyFromBeginRevolutionToEnd: nullableString,
-    reasonOfException: nullableString,
+    reasonOfException: nullableString,  
+    courseNote: nullableString,
     createdAt: dateTimeSchema,
     recommendations: recommendationSchema.nullable().optional(),
     works: z.array(workSchema).optional(),
@@ -245,25 +262,25 @@ export type UserContractResponse = ApiResponse<UserContract>;
 export type UsersContractResponse = ApiResponse<UserContract[]>;
 
 
-
+export type Job = z.infer<typeof JobSchema>;
 export interface UserReactivation {
     id: string;
     fullName: string;
     motherName: string;
-    relationshipStatus: string;
-    militaryNumber: string;
+    maritalStatus: string;
+    selfId: string;
     orgLevel1: string;
     orgLevel2: string;
     orgLevel3: string;
     orgLevel4: string;
     orgLevel5: string;
     orgLevel6: string;
-    workType: string;
-    specialization: string;
-    workName: string;
-    workCode: string;
-    dateOfEndWork: string;
-    endWorkReason: string;
-    reactivationReason: string;
-    reactivationDate: string;
+    jobTitle: string;
+    academicSpecialization: string;
+    workSchedule: string;
+    additionDate: string;
+    job: Job;
 }
+
+export type UserReactivationResponse = ApiResponse<UserReactivation>;
+export type UsersReactivationResponse = ApiResponse<UserReactivation[]>;

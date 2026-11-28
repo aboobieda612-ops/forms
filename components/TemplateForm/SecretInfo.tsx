@@ -12,7 +12,7 @@ export default function SecretInfo({ userInfo }: { userInfo: User | null }) {
     const detention = userInfo?.detentions;
     const governmentJobDuration = formatSpan(governmentJob?.governmentJobStartDate, governmentJob?.governmentJobEndDate);
     return (
-        <div className='text-xs'>
+        <div className='text-xs print:break-before-page my-4'>
             <HeaderSection title='المعلومات الأمنية' />
             <TableInfo
                 number='14'
