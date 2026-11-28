@@ -31,6 +31,7 @@ export const biographySelect = {
   militaryServices: true,
   detention: true,
   medias: true,
+  courseNote: true,
 } satisfies Prisma.UserSelect;
 
 export const contractSelect = {

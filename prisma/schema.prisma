@@ -226,9 +226,9 @@ model User {
     workExperiences      WorkExperience[]
     courses              Course[]
     travelHistories      TravelHistory[]
-
-    governmentJobs  GovernmentJob? @relation(fields: [governmentJobId], references: [id])
-    governmentJobId Int?           @unique
+    courseNote           String?
+    governmentJobs       GovernmentJob?        @relation(fields: [governmentJobId], references: [id])
+    governmentJobId      Int?                  @unique
 
     militaryServices  MilitaryService? @relation(fields: [militaryServiceId], references: [id])
     militaryServiceId Int?             @unique
